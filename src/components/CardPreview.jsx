@@ -1,8 +1,16 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trash2, Edit2, Download, Check, RefreshCw } from 'lucide-react';
+import { Trash2, Edit2, Download, Check, RefreshCw, Share2 } from 'lucide-react';
 
 const CardPreview = ({ cards, onUpdateCard, onDeleteCard, onExport, onReset }) => {
+    // Detect if running on mobile device
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const checkMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        setIsMobile(checkMobile);
+    }, []);
+
     return (
         <div className="w-full max-w-4xl mx-auto space-y-8 pb-20">
 
@@ -22,7 +30,15 @@ const CardPreview = ({ cards, onUpdateCard, onDeleteCard, onExport, onReset }) =
                         onClick={onExport}
                         className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-500 transition-colors font-bold shadow-lg shadow-green-900/20 flex items-center gap-2"
                     >
-                        <Download size={18} /> Export .apkg
+                        {isMobile ? (
+                            <>
+                                <Share2 size={18} /> Export to Anki
+                            </>
+                        ) : (
+                            <>
+                                <Download size={18} /> Export to Anki
+                            </>
+                        )}
                     </button>
                 </div>
             </div>
@@ -78,7 +94,7 @@ const CardPreview = ({ cards, onUpdateCard, onDeleteCard, onExport, onReset }) =
                     onClick={onExport}
                     className="w-14 h-14 bg-green-600 text-white rounded-full flex items-center justify-center shadow-2xl shadow-green-900/50"
                 >
-                    <Download size={24} />
+                    {isMobile ? <Share2 size={24} /> : <Download size={24} />}
                 </button>
             </div>
         </div>

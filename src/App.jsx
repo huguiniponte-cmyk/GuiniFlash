@@ -39,6 +39,11 @@ function App() {
       setError(err.message || "An unexpected error occurred.");
     } finally {
       setIsProcessing(false);
+
+      // Aviso se muitos cards foram gerados
+      if (cards.length > 25) {
+        console.warn(`⚠️ ${cards.length} cards gerados. Recomendado: máximo 30 por sessão para melhor performance.`);
+      }
     }
   };
 

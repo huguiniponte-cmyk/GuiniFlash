@@ -4,7 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const InputSection = ({ onGenerate, isProcessing }) => {
     const [text, setText] = useState('');
-    const [apiKey, setApiKey] = useState(localStorage.getItem('gemini_api_key') || '');
+    // WARNING: API Key is hardcoded for convenience. Do not share this code publicly.
+    const HARDCODED_KEY = "AIzaSyDdz4tuDyxteORCcYxGdPEMvaL_e5wIfck";
+    const [apiKey, setApiKey] = useState(localStorage.getItem('gemini_api_key') || HARDCODED_KEY);
     const [dragActive, setDragActive] = useState(false);
     const fileInputRef = useRef(null);
 
@@ -60,16 +62,8 @@ const InputSection = ({ onGenerate, isProcessing }) => {
         <div className="w-full max-w-2xl mx-auto space-y-6">
 
             {/* API Key Input (Subtle) */}
-            <div className="flex flex-col space-y-2">
-                <label className="text-xs text-slate-400 uppercase tracking-widest font-semibold ml-1">Configuration</label>
-                <input
-                    type="password"
-                    placeholder="Enter Gemini API Key"
-                    className="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-2 text-sm text-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all"
-                    value={apiKey}
-                    onChange={(e) => setApiKey(e.target.value)}
-                />
-            </div>
+            {/* API Key Input (Hidden) */}
+            {/* Configuration hidden as per user request */}
 
             <div className="space-y-2">
                 <label className="text-xs text-slate-400 uppercase tracking-widest font-semibold ml-1">Source Content</label>
